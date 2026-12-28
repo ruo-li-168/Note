@@ -1,10 +1,10 @@
 {
   "version": 1,
   "spaces": {
-    "Personal": {
-      "id": "b863e71a0db5",
-      "name": "Personal",
-      "icon": "🌱",
+    "ruoli": {
+      "id": "63aea0c02aaf",
+      "name": "ruoli",
+      "icon": "🎨",
       "color": "#6CBAD9",
       "theme": {
         "colors": [
@@ -12,8 +12,21 @@
         ],
         "intensity": 1,
         "noise": 1,
-        "appearance": "auto",
-        "timeGradient": true
+        "appearance": "dark"
+      }
+    },
+    "wps": {
+      "id": "a9351c818599",
+      "name": "wps",
+      "icon": "💼",
+      "color": "#34E895",
+      "theme": {
+        "colors": [
+          "#34E895"
+        ],
+        "intensity": 1,
+        "noise": 1,
+        "appearance": "dark"
       }
     }
   }
