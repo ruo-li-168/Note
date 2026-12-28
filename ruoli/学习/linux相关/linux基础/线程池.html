@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>&DiacriticalGrave;&DiacriticalGrave;&DiacriticalGrave;cpp</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <h1 id="cpp">```cpp</h1>
+<p>//
+// Created by 张怀超 on 2022/4/27.
+//</p>
+<h2 id="includepthreadh">include&lt;pthread.h&gt;</h2>
+<p>#include<iostream>
+#include&lt;unistd.h&gt;
+using namespace std;</p>
+<p>//当发现线程，过少，或者过多当情况下，
+//一次创建和销毁当线程
+#define NUMBER 10
+// 任务结构体
+typedef struct Task
+{
+void (<em>function)(void</em> arg);
+void* arg;
+}Task;</p>
+<p>// 线程池结构体
+struct ThreadPool
+{
+// 任务队列
+Task* taskQ;
+int queueCapacity;  // 容量
+int queueSize;      // 当前任务个数
+int queueFront;     // 队头 -&gt; 取数据
+int queueRear;      // 队尾 -&gt; 放数据</p>
+<pre><code>pthread_t managerID;    // 管理者线程ID
+pthread_t *threadIDs;   // 工作的线程ID
+int minNum;             // 最小线程数量
+int maxNum;             // 最大线程数量
+int busyNum;            // 忙的线程的个数
+int liveNum;            // 存活的线程的个数
+int exitNum;            // 要销毁的线程个数
+pthread_mutex_t mutexPool;  // 锁整个的线程池
+pthread_mutex_t mutexBusy;  // 锁busyNum变量
+pthread_cond_t notFull;     // 任务队列是不是满了
+pthread_cond_t notEmpty;    // 任务队列是不是空了
+
+int shutdown;           // 是不是要销毁线程池, 销毁为1, 不销毁为0
+</code></pre>
+<p>};</p>
+<p>typedef struct ThreadPool ThreadPool;
+// 创建线程池并初始化
+ThreadPool *threadPoolCreate(int min, int max, int queueSize);</p>
+<p>// 销毁线程池
+int threadPoolDestroy(ThreadPool* pool);</p>
+<p>// 给线程池添加任务
+void threadPoolAdd(ThreadPool* pool, void(<em>func)(void</em>), void* arg);</p>
+<p>// 获取线程池中工作的线程的个数
+int threadPoolBusyNum(ThreadPool* pool);</p>
+<p>// 获取线程池中活着的线程的个数
+int threadPoolAliveNum(ThreadPool* pool);</p>
+<p>//
+// 工作的线程(消费者线程)任务函数
+void* worker(void* arg);
+// 管理者线程任务函数
+void* manager(void* arg);
+// 单个线程退出
+void threadExit(ThreadPool* pool);</p>
+<p>ThreadPool* threadPoolCreate(int min, int max, int queueSize)
+{
+ThreadPool* pool = (ThreadPool*)malloc(sizeof(ThreadPool));
+do
+{
+if (pool == NULL)
+{
+printf(&quot;malloc threadpool fail...\n&quot;);
+break;
+}</p>
+<pre><code>    pool-&gt;threadIDs = (pthread_t*)malloc(sizeof(pthread_t) * max);
+    if (pool-&gt;threadIDs == NULL)
+    {
+        printf(&quot;malloc threadIDs fail...\n&quot;);
+        break;
+    }
+    memset(pool-&gt;threadIDs, 0, sizeof(pthread_t) * max);
+    pool-&gt;minNum = min;
+    pool-&gt;maxNum = max;
+    pool-&gt;busyNum = 0;
+    pool-&gt;liveNum = min;    // 和最小个数相等
+    pool-&gt;exitNum = 0;
+
+    if (pthread_mutex_init(&amp;pool-&gt;mutexPool, NULL) != 0 ||
+        pthread_mutex_init(&amp;pool-&gt;mutexBusy, NULL) != 0 ||
+        pthread_cond_init(&amp;pool-&gt;notEmpty, NULL) != 0 ||
+        pthread_cond_init(&amp;pool-&gt;notFull, NULL) != 0)
+    {
+        printf(&quot;mutex or condition init fail...\n&quot;);
+        break;
+    }
+
+    // 任务队列
+    pool-&gt;taskQ = (Task*)malloc(sizeof(Task) * queueSize);
+    pool-&gt;queueCapacity = queueSize;
+    pool-&gt;queueSize = 0;
+    pool-&gt;queueFront = 0;
+    pool-&gt;queueRear = 0;
+
+    pool-&gt;shutdown = 0;
+
+    // 创建线程
+    pthread_create(&amp;pool-&gt;managerID, NULL, manager, pool);
+    for (int i = 0; i &lt; min; ++i)
+    {
+        pthread_create(&amp;pool-&gt;threadIDs[i], NULL, worker, pool);
+    }
+    return pool;
+} while (0);
+
+// 释放资源
+if (pool &amp;&amp; pool-&gt;threadIDs) free(pool-&gt;threadIDs);
+if (pool &amp;&amp; pool-&gt;taskQ) free(pool-&gt;taskQ);
+if (pool) free(pool);
+
+return NULL;
+</code></pre>
+<p>}</p>
+<p>int threadPoolDestroy(ThreadPool* pool)
+{
+if (pool == NULL)
+{
+return -1;
+}</p>
+<pre><code>// 关闭线程池
+pool-&gt;shutdown = 1;
+// 阻塞回收管理者线程
+pthread_join(pool-&gt;managerID, NULL);
+// 唤醒阻塞的消费者线程
+for (int i = 0; i &lt; pool-&gt;liveNum; ++i)
+{
+    pthread_cond_signal(&amp;pool-&gt;notEmpty);
+}
+// 释放堆内存
+if (pool-&gt;taskQ)
+{
+    free(pool-&gt;taskQ);
+}
+if (pool-&gt;threadIDs)
+{
+    free(pool-&gt;threadIDs);
+}
+
+pthread_mutex_destroy(&amp;pool-&gt;mutexPool);
+pthread_mutex_destroy(&amp;pool-&gt;mutexBusy);
+pthread_cond_destroy(&amp;pool-&gt;notEmpty);
+pthread_cond_destroy(&amp;pool-&gt;notFull);
+
+free(pool);
+pool = NULL;
+
+return 0;
+</code></pre>
+<p>}</p>
+<p>void threadPoolAdd(ThreadPool* pool, void(<em>func)(void</em>), void* arg)
+{
+pthread_mutex_lock(&amp;pool-&gt;mutexPool);
+while (pool-&gt;queueSize == pool-&gt;queueCapacity &amp;&amp; !pool-&gt;shutdown)
+{
+// 阻塞生产者线程
+pthread_cond_wait(&amp;pool-&gt;notFull, &amp;pool-&gt;mutexPool);
+}
+if (pool-&gt;shutdown)
+{
+pthread_mutex_unlock(&amp;pool-&gt;mutexPool);
+return;
+}
+// 添加任务
+pool-&gt;taskQ[pool-&gt;queueRear].function = func;
+pool-&gt;taskQ[pool-&gt;queueRear].arg = arg;
+pool-&gt;queueRear = (pool-&gt;queueRear + 1) % pool-&gt;queueCapacity;
+pool-&gt;queueSize++;</p>
+<pre><code>pthread_cond_signal(&amp;pool-&gt;notEmpty);
+pthread_mutex_unlock(&amp;pool-&gt;mutexPool);
+</code></pre>
+<p>}</p>
+<p>int threadPoolBusyNum(ThreadPool* pool)
+{
+pthread_mutex_lock(&amp;pool-&gt;mutexBusy);
+int busyNum = pool-&gt;busyNum;
+pthread_mutex_unlock(&amp;pool-&gt;mutexBusy);
+return busyNum;
+}</p>
+<p>int threadPoolAliveNum(ThreadPool* pool)
+{
+pthread_mutex_lock(&amp;pool-&gt;mutexPool);
+int aliveNum = pool-&gt;liveNum;
+pthread_mutex_unlock(&amp;pool-&gt;mutexPool);
+return aliveNum;
+}</p>
+<p>void* worker(void* arg)
+{
+ThreadPool* pool = (ThreadPool*)arg;</p>
+<pre><code>while (1)
+{
+    pthread_mutex_lock(&amp;pool-&gt;mutexPool);
+    // 当前任务队列是否为空
+    while (pool-&gt;queueSize == 0 &amp;&amp; !pool-&gt;shutdown)
+    {
+        // 阻塞工作线程
+        pthread_cond_wait(&amp;pool-&gt;notEmpty, &amp;pool-&gt;mutexPool);
+
+        // 判断是不是要销毁线程
+        if (pool-&gt;exitNum &gt; 0)
+        {
+            pool-&gt;exitNum--;
+            if (pool-&gt;liveNum &gt; pool-&gt;minNum)
+            {
+                pool-&gt;liveNum--;
+                pthread_mutex_unlock(&amp;pool-&gt;mutexPool);
+                threadExit(pool);
+            }
+        }
+    }
+
+    // 判断线程池是否被关闭了
+    if (pool-&gt;shutdown)
+    {
+        pthread_mutex_unlock(&amp;pool-&gt;mutexPool);
+        threadExit(pool);
+    }
+
+    // 从任务队列中取出一个任务
+    Task task;
+    task.function = pool-&gt;taskQ[pool-&gt;queueFront].function;
+    task.arg = pool-&gt;taskQ[pool-&gt;queueFront].arg;
+    // 移动头结点
+    pool-&gt;queueFront = (pool-&gt;queueFront + 1) % pool-&gt;queueCapacity;
+    pool-&gt;queueSize--;
+    // 解锁
+    pthread_cond_signal(&amp;pool-&gt;notFull);
+    pthread_mutex_unlock(&amp;pool-&gt;mutexPool);
+
+    printf(&quot;thread %ld start working...\n&quot;, pthread_self());
+    pthread_mutex_lock(&amp;pool-&gt;mutexBusy);
+    pool-&gt;busyNum++;
+    pthread_mutex_unlock(&amp;pool-&gt;mutexBusy);
+    task.function(task.arg);
+    free(task.arg);
+    task.arg = NULL;
+
+    printf(&quot;thread %ld end working...\n&quot;, pthread_self());
+    pthread_mutex_lock(&amp;pool-&gt;mutexBusy);
+    pool-&gt;busyNum--;
+    pthread_mutex_unlock(&amp;pool-&gt;mutexBusy);
+}
+return NULL;
+</code></pre>
+<p>}</p>
+<p>void* manager(void* arg)
+{
+ThreadPool* pool = (ThreadPool*)arg;
+while (!pool-&gt;shutdown)
+{
+// 每隔3s检测一次
+sleep(3);</p>
+<pre><code>    // 取出线程池中任务的数量和当前线程的数量
+    pthread_mutex_lock(&amp;pool-&gt;mutexPool);
+    int queueSize = pool-&gt;queueSize;
+    int liveNum = pool-&gt;liveNum;
+    pthread_mutex_unlock(&amp;pool-&gt;mutexPool);
+
+    // 取出忙的线程的数量
+    pthread_mutex_lock(&amp;pool-&gt;mutexBusy);
+    int busyNum = pool-&gt;busyNum;
+    pthread_mutex_unlock(&amp;pool-&gt;mutexBusy);
+
+    // 添加线程
+    // 任务的个数&gt;存活的线程个数 &amp;&amp; 存活的线程数&lt;最大线程数
+    if (queueSize &gt; liveNum &amp;&amp; liveNum &lt; pool-&gt;maxNum)
+    {
+        pthread_mutex_lock(&amp;pool-&gt;mutexPool);
+        int counter = 0;
+        for (int i = 0; i &lt; pool-&gt;maxNum &amp;&amp; counter &lt; NUMBER
+                        &amp;&amp; pool-&gt;liveNum &lt; pool-&gt;maxNum; ++i)
+        {
+            if (pool-&gt;threadIDs[i] == 0)
+            {
+                pthread_create(&amp;pool-&gt;threadIDs[i], NULL, worker, pool);
+                counter++;
+                pool-&gt;liveNum++;
+            }
+        }
+        pthread_mutex_unlock(&amp;pool-&gt;mutexPool);
+    }
+    // 销毁线程
+    // 忙的线程*2 &lt; 存活的线程数 &amp;&amp; 存活的线程&gt;最小线程数
+    if (busyNum * 2 &lt; liveNum &amp;&amp; liveNum &gt; pool-&gt;minNum)
+    {
+        pthread_mutex_lock(&amp;pool-&gt;mutexPool);
+        pool-&gt;exitNum = NUMBER;
+        pthread_mutex_unlock(&amp;pool-&gt;mutexPool);
+        // 让工作的线程自杀
+        for (int i = 0; i &lt; NUMBER; ++i)
+        {
+            pthread_cond_signal(&amp;pool-&gt;notEmpty);
+        }
+    }
+}
+return NULL;
+</code></pre>
+<p>}</p>
+<p>void threadExit(ThreadPool* pool)
+{
+pthread_t tid = pthread_self();
+for (int i = 0; i &lt; pool-&gt;maxNum; ++i)
+{
+if (pool-&gt;threadIDs[i] == tid)
+{
+pool-&gt;threadIDs[i] = 0;
+printf(&quot;threadExit() called, %ld exiting...\n&quot;, tid);
+break;
+}
+}
+pthread_exit(NULL);
+}</p>
+<p>void taskFunc(void* arg)
+{
+int num = <em>(int</em>)arg;
+printf(&quot;thread %ld is working, number = %d\n&quot;,
+pthread_self(), num);
+sleep(1);
+}</p>
+<p>int main()
+{
+// 创建线程池
+ThreadPool* pool = threadPoolCreate(3, 10, 100);
+for (int i = 0; i &lt; 100; ++i)
+{
+int* num = (int*)malloc(sizeof(int));
+*num = i + 100;
+threadPoolAdd(pool, taskFunc, num);
+}</p>
+<pre><code>sleep(30);
+
+threadPoolDestroy(pool);
+return 0;
+</code></pre>
+<p>}</p>
+<pre><code></code></pre>
+
+            
+            
+        </body>
+        </html>

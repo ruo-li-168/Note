@@ -1,0 +1,87 @@
+{
+  "main": {
+    "id": "43f1cd07ceb5ab3a",
+    "type": "split",
+    "children": [
+      {
+        "id": "4e90c1ca8b4f00f6",
+        "type": "leaf",
+        "state": {
+          "type": "empty",
+          "state": {}
+        }
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "941f666a21ab9cac",
+    "type": "split",
+    "children": [
+      {
+        "id": "78ff823899ee1ddf",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "fda953368bd46cb6",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {}
+            }
+          },
+          {
+            "id": "ecbbb4a7730c7aad",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "9e84b5c51003fd10",
+    "type": "split",
+    "children": [
+      {
+        "id": "8154a05052446261",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "5948eb938d0d7ed4",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "active": "4e90c1ca8b4f00f6",
+  "lastOpenFiles": []
+}

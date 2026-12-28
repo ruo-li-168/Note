@@ -1,0 +1,236 @@
+{
+  "main": {
+    "id": "43f1cd07ceb5ab3a",
+    "type": "split",
+    "children": [
+      {
+        "id": "453548cdad249b9b",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "aab3d3fa1aceed33",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "文献/MySQL是怎么运行的.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "MySQL是怎么运行的"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "941f666a21ab9cac",
+    "type": "split",
+    "children": [
+      {
+        "id": "78ff823899ee1ddf",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "fda953368bd46cb6",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "byModifiedTime",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          },
+          {
+            "id": "ecbbb4a7730c7aad",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
+            }
+          },
+          {
+            "id": "27fadb7d22af2e19",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "书签"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 200
+  },
+  "right": {
+    "id": "9e84b5c51003fd10",
+    "type": "split",
+    "children": [
+      {
+        "id": "8154a05052446261",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "5948eb938d0d7ed4",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "学习/实战/笔记.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": true,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "笔记 的反向链接列表"
+            }
+          },
+          {
+            "id": "bc7300c1b1d62c3b",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "文献/MySQL是怎么运行的.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "MySQL是怎么运行的 的大纲"
+            }
+          },
+          {
+            "id": "20a0c556bc77e4d2",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "972947b0d3980b39",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "添加笔记属性"
+            }
+          },
+          {
+            "id": "e17cd500e13b409e",
+            "type": "leaf",
+            "state": {
+              "type": "file-properties",
+              "state": {},
+              "icon": "lucide-info",
+              "title": "笔记属性"
+            }
+          }
+        ],
+        "currentTab": 1
+      }
+    ],
+    "direction": "horizontal",
+    "width": 428.5,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "bases:新建数据库": false,
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:新建白板": false,
+      "command-palette:打开命令面板": false,
+      "markdown-importer:打开 Markdown 格式转换器": false,
+      "workspaces:管理工作区布局": false,
+      "random-note:开始漫游笔记": false
+    }
+  },
+  "active": "aab3d3fa1aceed33",
+  "lastOpenFiles": [
+    "文献/Pasted image 20260326214534.png",
+    "文献/Pasted image 20260323215050.png",
+    "文献/Pasted image 20260323214841.png",
+    "inspiration/4.md",
+    "inspiration/3.md",
+    "inspiration/1.md",
+    "效率用/开发用.md",
+    "效率用/语句，处理方法.md",
+    "文献/MySQL是怎么运行的.md",
+    "笔记图片/Pasted image 20260322145031.png",
+    "笔记图片/Pasted image 20260322144954.png",
+    "笔记图片/Pasted image 20260322122029.png",
+    "效率用/快捷键及部分操作.md",
+    "效率用/如何利用Cursor快速了解一个服务端项目.md",
+    "笔记图片/Pasted image 20260322113307.png",
+    "笔记图片/Pasted image 20260316194931.png",
+    "笔记图片/Pasted image 20260316194646.png",
+    "笔记图片/Pasted image 20260316191255.png",
+    "笔记图片/Pasted image 20260316184839.png",
+    "文献/100个错误读书笔记.md",
+    "文献/Go语言圣经(中文版).pdf",
+    "工作/学习/服务/git.md",
+    "工作/培训/作业/大作业.md",
+    "工作/学习/python/Python.md",
+    "工作/学习/python/Flask.md",
+    "工作/学习/python",
+    "效率用/office.md",
+    "研究生期间/数据库/数据库.md",
+    "文献/avatar.md",
+    "inspiration/2（dp润色）.md",
+    "inspiration/1 （dp润色）.md",
+    "inspiration/immortalization king.md",
+    "inspiration/2.md",
+    "研究生期间/计算机基础/(唐朔飞).pdf",
+    "效率用/环境相关.md",
+    "工作/整理/Go语言：设计哲学和语法基础.md",
+    "工作/工作台代码学习/chat-admin代码笔记.md",
+    "工作/学习/GO/Go.md",
+    "文献/go 100常见错误中文版.md",
+    "工作/前端",
+    "工作/未命名",
+    "工作/学习/web",
+    "学习/实战/llfchat",
+    "文献",
+    "学习/实战",
+    "学习/linux相关/未命名",
+    "C/未命名.canvas",
+    "未命名.canvas",
+    "研究生/未命名.canvas"
+  ]
+}

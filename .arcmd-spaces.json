@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "spaces": {
+    "Personal": {
+      "id": "b863e71a0db5",
+      "name": "Personal",
+      "icon": "🌱",
+      "color": "#6CBAD9",
+      "theme": {
+        "colors": [
+          "#6CBAD9"
+        ],
+        "intensity": 1,
+        "noise": 1,
+        "appearance": "auto",
+        "timeGradient": true
+      }
+    }
+  }
+}
